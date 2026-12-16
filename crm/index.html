@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#2E7D32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-512.png">
-<link rel="manifest" href="manifest.json">
 <style>
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#F5F4EF;color:#26302A}
   header{background:#2E7D32;color:#fff;padding:22px 20px 18px;text-align:center}
@@ -38,7 +37,7 @@
   if (!id) id = stored;
   var main = document.getElementById('main');
   if (!id) {
-    main.innerHTML = '<div class="err">This link is missing your tracker. Please use the personal link Coach James sent you.</div>';
+    main.innerHTML = '<div class="err">This link is missing your tracker. Please open the personal link Coach James emailed you (tap it in the email, or press and hold it and choose Copy Link), then add that page to your home screen.</div>';
     return;
   }
   try { localStorage.setItem('cjcrm_id', id); } catch (e) {}
