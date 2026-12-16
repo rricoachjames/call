@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coach James CRM</title>
+<meta name="apple-mobile-web-app-title" content="CJ CRM">
+<meta name="theme-color" content="#2E7D32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#F5F4EF;color:#26302A}
+  header{background:#2E7D32;color:#fff;padding:22px 20px 18px;text-align:center}
+  header img{width:72px;height:72px;border-radius:16px;display:block;margin:0 auto 10px}
+  header h1{margin:0;font-size:22px}
+  .bar{width:54px;height:4px;background:#D3A72C;border-radius:2px;margin:10px auto 0}
+  main{max-width:520px;margin:0 auto;padding:18px}
+  .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .go{display:block;text-align:center;background:#2E7D32;color:#fff;text-decoration:none;font-weight:700;font-size:18px;border-radius:12px;padding:16px}
+  h2{font-size:16px;margin:0 0 8px;color:#2E7D32}
+  ol{margin:0;padding-left:20px;line-height:1.55}
+  .muted{color:#6F7A70;font-size:14px}
+  .err{background:#FCE3E1;color:#B3261E;border-radius:12px;padding:14px}
+</style>
+</head>
+<body>
+<header><img src="apple-touch-icon.png" alt=""><h1>Coach James CRM</h1><div class="bar"></div></header>
+<main id="main"><div class="card muted">Opening…</div></main>
+<script>
+(function () {
+  var APP = 'https://script.google.com/macros/s/AKfycbyZx5Kvh_HqMK60jc27WIRSH6U4EpF-wChhWR5yE9Mi9zTXVGafNigW06Zw5NJRDajk/exec';
+  function clean(s) { return String(s || '').replace(/[^A-Za-z0-9_-]/g, ''); }
+  var id = clean(location.hash.slice(1)) || clean(new URLSearchParams(location.search).get('id'));
+  var stored = '';
+  try { stored = localStorage.getItem('cjcrm_id') || ''; } catch (e) {}
+  var firstVisit = !stored;
+  if (!id) id = stored;
+  var main = document.getElementById('main');
+  if (!id) {
+    main.innerHTML = '<div class="err">This link is missing your tracker. Please use the personal link Coach James sent you.</div>';
+    return;
+  }
+  try { localStorage.setItem('cjcrm_id', id); } catch (e) {}
+  var url = APP + '?id=' + encodeURIComponent(id);
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  var chromeIos = /CriOS/.test(navigator.userAgent);
+  var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  var help = ios
+    ? (chromeIos
+        ? '<ol><li>Tap the <b>Share</b> icon at the right end of the address bar (or <b>•••</b> at the bottom right, then <b>Share</b>).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>'
+        : '<ol><li>Tap <b>Share</b> (the square with the up arrow), or <b>•••</b> next to the address bar, then <b>Share</b>.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>')
+    : '<ol><li>Tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Add to Home screen</b>, then <b>Add</b> (or <b>Install</b>).</li></ol>';
+  if (firstVisit && !standalone) {
+    main.innerHTML =
+      '<div class="card"><h2>Step 1: Put me on your home screen</h2>' + help +
+      '<p class="muted">Do this now, while this page is open. The icon then opens your CRM in one tap.</p></div>' +
+      '<a class="go" href="' + url + '">Step 2: Open my CRM</a>' +
+      '<p class="muted" style="text-align:center">The first time, Google asks you to allow Coach James CRM. Tap Advanced, then Go to Coach James CRM, then Allow.</p>';
+  } else {
+    main.innerHTML = '<div class="card muted">Opening your CRM…</div><a class="go" href="' + url + '">Open my CRM</a>';
+    setTimeout(function () { location.href = url; }, 400);
+  }
+})();
+</script>
+</body>
+</html>
