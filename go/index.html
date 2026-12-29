@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Opening…</title>
+<style>body{font-family:-apple-system,Arial,sans-serif;color:#26302A;text-align:center;padding:60px 20px}a{color:#2E7D32;font-weight:700}</style>
+</head><body><p id="m">Opening…</p>
+<script>
+(function(){
+  var EXEC='https://script.google.com/macros/s/AKfycbzTJPbjbt3gm7ooSHnaVnOM-6BCeiPP6k6hdkyJGN8OCKUJga0SBtbnmHxChxrZRL85/exec';
+  var h=location.hash.slice(1),p={};
+  h.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)p[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));});
+  var u=p.u||'';
+  if(!/^https?:\/\//i.test(u)){document.getElementById('m').textContent='This link is not valid.';return;}
+  var done=false;function go(){if(done)return;done=true;location.replace(u);}
+  try{var img=new Image();img.onload=img.onerror=go;img.src=EXEC+'?'+h+'&k=c&r='+Date.now();}catch(e){}
+  setTimeout(go,900);
+  document.getElementById('m').innerHTML='Opening… <a href="'+u.replace(/"/g,'%22')+'">tap here</a> if nothing happens.';
+})();
+</script></body></html>
